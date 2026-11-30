@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MusikKu</title>
+  <style>
+    body {
+      margin: 0; padding: 32px; background: #121212;
+      color: white; font: 16px Arial, sans-serif;
+    }
+    h1 { color: #1ed760; }
+    input, button {
+      padding: 12px; border: 0; border-radius: 24px;
+    }
+    input { width: min(65%, 360px); }
+    button { background: #1ed760; cursor: pointer; }
+    .card { margin-top: 24px; padding: 20px; background: #222; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <h1>MusikKu</h1>
+  <p>Cari musik berdasarkan judul, artis, atau suasana.</p>
+
+  <input id="query" placeholder="Contoh: lagu santai untuk belajar">
+  <button onclick="cari()">Cari</button>
+
+  <div class="card" id="hasil">Hasil pencarian akan muncul di sini.</div>
+
+  <script>
+    function cari() {
+      const q = document.getElementById("query").value.trim();
+      document.getElementById("hasil").textContent =
+        q ? `Kamu mencari: ${q}. Hubungkan ke katalog musik resmi untuk hasil dan pemutaran lagu.` :
+            "Masukkan kata pencarian dulu.";
+    }
+  </script>
+</body>
+</html>
